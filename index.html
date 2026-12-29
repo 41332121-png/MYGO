@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>什麼都賣百貨 NANDEMO DEPT. — 怪奇選物誌</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF6EE',
+            ink: '#111111',
+            zyellow: '#FFE135',
+            zpink: '#FF5C8D',
+            zblue: '#2E5BFF',
+            zmint: '#00E096',
+            zorange: '#FF7A00',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          boxShadow: {
+            neo: '4px 4px 0px #111111',
+            'neo-sm': '2px 2px 0px #111111',
+            'neo-lg': '7px 7px 0px #111111',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #111111;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-image: radial-gradient(#1111111a 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .neo-btn {
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .neo-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #111111;
+    }
+    .neo-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    .zine-card {
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease;
+    }
+    .zine-card:hover {
+      transform: translate(-3px, -4px) rotate(-0.6deg);
+      box-shadow: 8px 9px 0px #111111;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -64px) scale(1.35); }
+    }
+    .animate-float-up {
+      animation: floatUp 0.65s ease-out forwards;
+    }
+
+    @keyframes walletPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16) rotate(-2deg); }
+      100% { transform: scale(1); }
+    }
+    .animate-wallet-pop {
+      animation: walletPop 0.3s ease-out;
+    }
+
+    @keyframes reelSpin {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px) scale(0.95); }
+      100% { transform: translateY(0); }
+    }
+    .animate-reel {
+      animation: reelSpin 0.12s linear infinite;
+    }
+
+    .receipt-zigzag {
+      background: linear-gradient(-45deg, transparent 8px, #ffffff 0), linear-gradient(45deg, transparent 8px, #ffffff 0);
+      background-repeat: repeat-x;
+      background-size: 16px 16px;
+      height: 16px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. Top Marquee Banner -->
+  <div class="bg-ink text-zyellow border-b-[3px] border-ink overflow-hidden py-2 select-none">
+    <div class="animate-marquee font-bold text-xs sm:text-sm tracking-wider flex items-center gap-8">
+      <span>★ VOL. 06 什麼都賣百貨大擴編！128 款怪奇原創選物正式上架</span>
+      <span>★ 偷偷告訴你：去「工作」輸入 VIP777 或 VIP888 有驚喜！</span>
+      <span>★ 詳情頁可即時切換顏色，選什麼顏色袋子裡就是什麼顏色！</span>
+      <span>★ 沒錢？點擊右上角「工作」 +NT$1 或進地下賭場梭哈！</span>
+      <span>★ VOL. 06 什麼都賣百貨大擴編！128 款怪奇原創選物正式上架</span>
+      <span>★ 偷偷告訴你：去「工作」輸入 VIP777 或 VIP888 有驚喜！</span>
+      <span>★ 詳情頁可即時切換顏色，選什麼顏色袋子裡就是什麼顏色！</span>
+      <span>★ 沒錢？點擊右上角「工作」 +NT$1 或進地下賭場梭哈！</span>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b-[3px] border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2 group shrink-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 bg-zpink border-[3px] border-ink shadow-neo-sm rounded-lg flex items-center justify-center font-black text-lg sm:text-xl text-white -rotate-3 group-hover:rotate-3 transition-transform">
+          😭
+        </div>
+        <div class="leading-none hidden sm:block">
+          <div class="font-black text-base sm:text-xl tracking-tight">沒有抄襲蝦皮</div>
+          <div class="font-mono text-[10px] font-bold text-zblue tracking-widest">NANDEMO DEPT.</div>
+        </div>
+      </a>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Live Wallet Balance -->
+        <button id="walletBadgeBtn" type="button" onclick="openEarnModal('work')" title="點擊前往打工 / 賭場" class="inline-flex items-center gap-1.5 bg-white text-ink font-black text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full neo-btn">
+          <span>👛</span>
+          <span id="walletBalanceText" class="font-mono">NT$1,500</span>
+        </button>
+
+        <!-- Work / Casino Button -->
+        <button type="button" onclick="openEarnModal('work')" class="inline-flex items-center gap-1 bg-zmint text-ink font-black text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full neo-btn">
+          <span>🎰</span>
+          <span class="hidden md:inline">工作</span>
+        </button>
+
+        <!-- Purchase History Button -->
+        <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1 bg-purple-200 text-ink font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full neo-btn">
+          <span>🧾</span>
+          <span class="hidden lg:inline">購買紀錄</span>
+        </button>
+
+        <!-- Shopping Bag Button -->
+        <button type="button" onclick="toggleBag(true)" class="inline-flex items-center gap-1.5 bg-zyellow text-ink font-black text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full neo-btn">
+          <span>🛍️</span>
+          <span class="hidden sm:inline">購物袋</span>
+          <span id="bagCountBadge" class="bg-ink text-paper font-mono text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12">
+
+    <!-- 3. Hero Section -->
+    <section class="relative bg-white border-[3px] border-ink shadow-neo-lg rounded-2xl p-6 sm:p-10">
+      <div class="absolute -top-4 right-4 sm:right-8 bg-zpink text-white border-[3px] border-ink shadow-neo-sm px-3 py-1 rounded-full font-black text-xs sm:text-sm rotate-6 z-20">
+        ISSUE #06 · 128款大集合
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-zyellow border-[2px] border-ink px-3 py-1 rounded-md font-mono text-xs font-bold -rotate-1">
+            EST. 2026 / KAOHSIUNG · ZINE DEPT.
+          </div>
+          <h1 class="relative inline-block group text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.15] tracking-tight cursor-pointer">
+            <!-- 只跳一張 MyGO 圖：滑鼠移到標題「買」跟「狗」區域時彈出（已放大且不被裁切） -->
+            <span class="pointer-events-none absolute -top-44 sm:-top-56 left-1/2 -translate-x-1/2 w-48 h-48 sm:w-64 sm:h-64 bg-white border-[4px] border-ink shadow-neo-lg rounded-2xl overflow-hidden flex items-center justify-center opacity-0 scale-50 translate-y-4 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 group-hover:-rotate-3 transition-all duration-200 z-30">
+              <img src="frame0.jpg" alt="MyGO!!!!!" onerror="this.onerror=null;this.src='https://placehold.co/300x300/3388BB/FFFFFF?text=MyGO!!!!!'" class="w-full h-full object-cover" />
+            </span>
+            什麼都能<span class="text-[#4F9EC9]">買</span>，<br />
+            <span class="text-ink underline decoration-[6px] decoration-zyellow underline-offset-4"><span class="text-zpink">簡單</span>到連<span class="text-[#4F9EC9]">狗</span>都會</span>！
+          </h1>
+          <p class="text-sm sm:text-base font-bold text-ink/75 max-w-xl leading-relaxed">
+            從怪奇雜貨、二手黑膠到設計師貼紙，甚至還能用「🌐 搜真實世界」委託店主代購任何東西！沒錢了？點右上角「工作」慢慢一塊賺或拚 10 倍拉霸！
+          </p>
+          <div class="inline-block text-[10px] font-mono text-ink/20 hover:text-zblue transition-colors select-text cursor-default">
+            MY GO
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="bg-zyellow border-[3px] border-ink shadow-neo-lg rounded-2xl p-6 w-full max-w-sm rotate-1 hover:rotate-0 transition-transform">
+            <div class="bg-white border-[3px] border-ink rounded-xl p-6 text-center space-y-3">
+              <div class="text-7xl select-none">🐸</div>
+              <div class="inline-block bg-zpink text-white text-xs font-black px-3 py-1 rounded-full border-[2px] border-ink">
+                本日店長亂推
+              </div>
+              <div class="font-black text-xl">厭世上班族青蛙擺飾</div>
+              <div class="text-xs font-bold text-ink/60">放在螢幕旁陪你一起懷疑人生</div>
+              <button type="button" onclick="openProductModal(1)" class="w-full neo-btn bg-ink text-zyellow font-black text-sm py-2.5 rounded-xl">
+                看詳情・改顏色 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Category Filter Pills & Live Search (with Real World Search) -->
+    <section id="catalog" class="space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+
+        <div class="relative w-full lg:w-96 flex gap-2">
+          <div class="relative flex-1">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜尋站內，或搜真實世界：PS5、iPhone..."
+              oninput="renderProducts()"
+              onkeydown="if(event.key==='Enter') searchRealWorld()"
+              class="w-full bg-white border-[3px] border-ink shadow-neo-sm rounded-xl pl-4 pr-10 py-2.5 font-bold text-sm focus:outline-none focus:bg-zyellow/20 placeholder:text-ink/40"
+            />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-lg pointer-events-none">🔎</span>
+          </div>
+          <button
+            type="button"
+            onclick="searchRealWorld()"
+            title="用 Google 搜尋真實世界商品"
+            class="neo-btn bg-zblue text-white font-black text-xs px-3 py-2.5 rounded-xl shrink-0 whitespace-nowrap"
+          >
+            🌐 搜尋
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-ink/70 px-1">
+        <span id="resultCount">顯示 128 件選物</span>
+        <span class="font-mono">CLICK ANY ITEM TO TINT THE OBJECT</span>
+      </div>
+
+      <!-- Real World Search Result Panel -->
+      <div id="realWorldPanel" class="hidden bg-white border-[3px] border-ink shadow-neo rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-ink/20 pb-2">
+          <div class="flex items-center gap-2 font-black text-base">
+            <span>🌐</span>
+            <span id="realWorldTitle">真實世界搜尋結果</span>
+          </div>
+          <button type="button" onclick="closeRealWorldPanel()" class="w-7 h-7 bg-paper border-[2px] border-ink rounded-lg font-black text-sm hover:bg-zpink hover:text-white">×</button>
+        </div>
+        <div id="realWorldBody" class="text-sm font-bold text-ink/80 leading-relaxed"></div>
+        <div id="realWorldActions" class="flex flex-wrap gap-2 pt-1"></div>
+        <div id="realWorldSources" class="text-[11px] font-bold text-ink/50 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- 5. Product Grid -->
+    <section id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></section>
+
+    <!-- Pagination Controls (4 Pages / 32 Items per page) -->
+    <div id="paginationBar" class="flex flex-wrap items-center justify-center gap-2 pt-4"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white border-[3px] border-ink shadow-neo rounded-2xl p-12 text-center">
+      <div class="text-5xl mb-3">🧐</div>
+      <p class="font-black text-xl mb-1">倉庫翻遍了，找不到這件怪貨！</p>
+      <p class="text-sm font-bold text-ink/60 mb-5">試試看別的關鍵字，或點下方重置分類。</p>
+      <button type="button" onclick="resetFilters()" class="neo-btn bg-zyellow font-black px-5 py-2.5 rounded-xl text-sm">
+        回到全部 128 件選物
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="mt-16 bg-ink text-paper border-t-[4px] border-ink py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-black text-xl tracking-tight text-zyellow">什麼都賣百貨 NANDEMO DEPT.</div>
+        <p class="text-xs font-bold text-paper/70 mt-1">網頁設計期末成果展示 · 100% 原創日系 Zine / 新粗獷主義風格</p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-2">
+        <button type="button" onclick="resetDemoData()" class="text-xs font-black bg-paper/10 hover:bg-zpink hover:text-white border border-paper/40 px-3 py-1 rounded-full transition-colors">
+          ↺ 重置存檔資料（Demo 用）
+        </button>
+        <div class="text-[11px] font-mono text-paper/40 hover:text-zyellow transition-colors cursor-default" title="複製這句去兌換碼試試看！">
+          SECRET CODE: HI EVERYONE I elon musk
+        </div>
+        <div class="font-mono text-xs text-paper/60">
+          © 2026 NANDEMO DEPT. — ALL WEIRD GOODS RESERVED.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. Product Detail Modal (REAL Working Color Switcher) -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-[2px] p-4" onclick="if(event.target===this) closeProductModal()">
+    <div id="productModalContent" class="bg-paper border-[3px] border-ink shadow-neo-lg rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto relative"></div>
+  </div>
+
+  <!-- 8. Shopping Bag Drawer -->
+  <div id="bagBackdrop" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-[2px]" onclick="toggleBag(false)"></div>
+  <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper border-l-[4px] border-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-zyellow border-b-[3px] border-ink flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🛍️</span>
+        <h2 class="font-black text-xl tracking-tight">我的購物袋</h2>
+      </div>
+      <button type="button" onclick="toggleBag(false)" class="w-9 h-9 bg-white border-[2px] border-ink rounded-lg font-black text-lg hover:bg-zpink hover:text-white transition-colors">
+        ×
+      </button>
+    </div>
+
+    <!-- Free Shipping Bar -->
+    <div class="px-5 py-3 bg-white border-b-[3px] border-ink">
+      <div id="shippingText" class="text-xs font-black mb-1.5 flex justify-between">
+        <span>距離免運還差 NT$1,000</span>
+        <span class="font-mono">0%</span>
+      </div>
+      <div class="w-full h-3.5 bg-paper border-[2px] border-ink rounded-full overflow-hidden">
+        <div id="shippingBar" class="h-full bg-zmint transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Items -->
+    <div id="bagItemsList" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <!-- Checkout Summary -->
+    <div class="p-5 bg-white border-t-[3px] border-ink space-y-3">
+      <div class="flex items-center justify-between text-xs font-bold bg-paper border-[2px] border-ink rounded-lg px-3 py-2">
+        <span>目前錢包餘額</span>
+        <span id="bagWalletBalance" class="font-mono font-black text-ink">NT$1,500</span>
+      </div>
+
+      <div class="flex items-center justify-between font-black text-sm">
+        <span>商品小計</span>
+        <span id="bagSubtotal" class="font-mono">NT$0</span>
+      </div>
+      <div class="flex items-center justify-between text-xs font-bold text-ink/70">
+        <span>運費（滿 NT$1,000 免運）</span>
+        <span id="bagShippingFee" class="font-mono">NT$0</span>
+      </div>
+      <div class="flex items-center justify-between font-black text-lg border-t-2 border-dashed border-ink/20 pt-2">
+        <span>應付總額</span>
+        <span id="bagGrandTotal" class="font-mono text-zblue">NT$0</span>
+      </div>
+
+      <div id="insufficientWarning" class="hidden bg-red-100 border-[2px] border-ink rounded-xl p-3 text-xs font-black text-red-700 leading-snug"></div>
+
+      <button id="checkoutBtn" type="button" onclick="handleCheckout()" class="w-full neo-btn bg-zblue text-white font-black text-base py-3.5 rounded-xl flex items-center justify-center gap-2">
+        確認結帳 (扣款) <span>🧾</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 9. Work & Casino Modal -->
+  <div id="earnModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-[2px] p-4" onclick="if(event.target===this) closeEarnModal()">
+    <div class="bg-paper border-[3px] border-ink shadow-neo-lg rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto relative flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-5 bg-zyellow border-b-[3px] border-ink flex items-center justify-between">
+        <div>
+          <h2 class="font-black text-xl sm:text-2xl">💼 賺錢中心：打工 / 老實賺錢很無聊吧?</h2>
+          <div class="text-xs font-bold text-ink/70 mt-0.5">
+            目前餘額：<span id="earnModalBalance" class="font-mono font-black text-ink">NT$1,500</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeEarnModal()" class="w-9 h-9 bg-white border-[3px] border-ink shadow-neo-sm rounded-lg font-black text-lg hover:bg-zpink hover:text-white transition-colors">
+          ×
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 border-b-[3px] border-ink bg-white">
+        <button id="tabWorkBtn" type="button" onclick="switchEarnTab('work')" class="py-3 font-black text-sm border-r-[3px] border-ink bg-zmint text-ink transition-colors">
+          🔨 打工 (+$1)
+        </button>
+        <button id="tabCasinoBtn" type="button" onclick="switchEarnTab('casino')" class="py-3 font-black text-sm bg-white text-ink/60 hover:bg-paper transition-colors">
+          🎰 老實賺錢很無聊吧?
+        </button>
+      </div>
+
+      <!-- Tab 1: 血汗打工 -->
+      <div id="tabWorkPanel" class="p-6 space-y-5 text-center">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-3">
+            <div class="text-[11px] font-bold text-ink/60">累計血汗點擊</div>
+            <div id="workTotalClicks" class="font-mono font-black text-2xl text-zblue">0</div>
+          </div>
+          <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-3">
+            <div class="text-[11px] font-bold text-ink/60">當前連擊 Combo</div>
+            <div id="workCombo" class="font-mono font-black text-2xl text-zpink">0x</div>
+          </div>
+        </div>
+
+        <div class="relative py-4 flex justify-center">
+          <button
+            id="workClickBtn"
+            type="button"
+            onclick="doWorkClick()"
+            class="neo-btn bg-zmint hover:bg-zyellow active:scale-95 text-ink font-black text-2xl sm:text-3xl w-56 h-56 rounded-full flex flex-col items-center justify-center gap-2 select-none"
+          >
+            <span class="text-5xl">🪙</span>
+            <span>點我打工</span>
+            <span id="workPerClickBadge" class="font-mono text-base bg-ink text-zyellow px-3 py-0.5 rounded-full">+NT$1 / 次</span>
+          </button>
+          <div id="workFloatContainer" class="pointer-events-none absolute inset-0 overflow-visible"></div>
+        </div>
+
+        <!-- 倍率升級商店 & 重生系統 -->
+        <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-4 space-y-3 text-left">
+          <div class="flex items-center justify-between border-b-2 border-dashed border-ink/20 pb-2">
+            <span class="font-black text-sm">⚡ 升級打工按鈕・倍率增高</span>
+            <span class="font-mono text-xs font-black text-zblue">重生倍率：<span id="prestigeMultText">1x</span></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="buyWorkUpgrade('btn1')" class="neo-btn bg-paper hover:bg-zyellow/40 p-2.5 rounded-xl text-left">
+              <div class="font-black text-xs">🖐️ 黃金手指</div>
+              <div class="text-[10px] font-bold text-ink/60">點擊 +5 / 次</div>
+              <div class="font-mono font-black text-xs text-zblue mt-1" id="upgCost_btn1">NT$50</div>
+            </button>
+            <button type="button" onclick="buyWorkUpgrade('btn2')" class="neo-btn bg-paper hover:bg-zyellow/40 p-2.5 rounded-xl text-left">
+              <div class="font-black text-xs">🧑‍💼 雇用工讀生</div>
+              <div class="text-[10px] font-bold text-ink/60">點擊 +25 / 次</div>
+              <div class="font-mono font-black text-xs text-zblue mt-1" id="upgCost_btn2">NT$300</div>
+            </button>
+            <button type="button" onclick="buyWorkUpgrade('btn3')" class="neo-btn bg-paper hover:bg-zyellow/40 p-2.5 rounded-xl text-left">
+              <div class="font-black text-xs">🖨️ 量子印鈔機</div>
+              <div class="text-[10px] font-bold text-ink/60">點擊 +200 / 次</div>
+              <div class="font-mono font-black text-xs text-zblue mt-1" id="upgCost_btn3">NT$2,500</div>
+            </button>
+          </div>
+          <div class="pt-2 border-t-2 border-dashed border-ink/20 flex items-center justify-between gap-2">
+            <div class="text-[11px] font-bold text-ink/70">
+              重生次數：<span id="prestigeCountText" class="font-mono font-black text-zpink">0</span> 次（滿 NT$100,000 可重生，永久收益 +100%）
+            </div>
+            <button type="button" onclick="doPrestige()" class="neo-btn bg-zpink text-white font-black text-xs px-3 py-1.5 rounded-lg shrink-0">
+              ♻️ 立即重生
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs font-bold text-ink/60">
+          一塊錢也是錢！累積足夠本金後可以去隔壁「地下賭場」拚 10 倍大獎！
+        </p>
+
+        <!-- Secret Promo Code Box -->
+        <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-4 space-y-2.5 text-left">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-xs">🎁 神秘兌換碼</span>
+            <span class="text-[10px] font-bold text-ink/50">提示：線索藏在網頁各處</span>
+          </div>
+          <div class="flex gap-2">
+            <input
+              id="promoCodeInput"
+              type="text"
+              placeholder="輸入代碼（例如 VIP777）"
+              onkeydown="if(event.key==='Enter') redeemPromoCode()"
+              class="flex-1 bg-paper border-[2px] border-ink rounded-lg px-3 py-2 font-mono font-bold text-xs focus:outline-none focus:bg-zyellow/20"
+            />
+            <button type="button" onclick="redeemPromoCode()" class="neo-btn bg-zblue text-white font-black text-xs px-4 py-2 rounded-lg shrink-0">
+              兌換
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: 地下賭場 -->
+      <div id="tabCasinoPanel" class="hidden p-5 space-y-5">
+        <!-- Bet Chip Selector -->
+        <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-black">
+            <span>選擇下注金額</span>
+            <span class="font-mono text-zblue">目前下注：<span id="selectedBetLabel">NT$50</span></span>
+          </div>
+          <div id="betChipRow" class="grid grid-cols-5 gap-2">
+            <button type="button" data-bet="10" onclick="selectBet(10)" class="bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-white hover:bg-zyellow">$10</button>
+            <button type="button" data-bet="50" onclick="selectBet(50)" class="bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-ink text-zyellow">$50</button>
+            <button type="button" data-bet="100" onclick="selectBet(100)" class="bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-white hover:bg-zyellow">$100</button>
+            <button type="button" data-bet="500" onclick="selectBet(500)" class="bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-white hover:bg-zyellow">$500</button>
+            <button type="button" data-bet="ALL" onclick="selectBet('ALL')" class="bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-zpink text-white">ALL IN</button>
+          </div>
+        </div>
+
+        <!-- Game A: Coin Flip -->
+        <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-base">🪙 硬幣正反面</h3>
+            <span class="text-[11px] font-black bg-zyellow border-[2px] border-ink px-2 py-0.5 rounded-full">猜中 2x 賠率</span>
+          </div>
+          <div id="coinStatus" class="text-xs font-bold text-ink/70 bg-paper border-[2px] border-ink rounded-lg px-3 py-2 text-center">
+            猜正面或反面，贏了直接翻倍！
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="playCoinFlip('正面')" class="neo-btn bg-zyellow text-ink font-black py-2.5 rounded-xl text-sm">
+              壓「正面」😀
+            </button>
+            <button type="button" onclick="playCoinFlip('反面')" class="neo-btn bg-zblue text-white font-black py-2.5 rounded-xl text-sm">
+              壓「反面」⭐
+            </button>
+          </div>
+        </div>
+
+        <!-- Game B: Slot Machine -->
+        <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-base">🎰 拉霸機 Lucky 777</h3>
+            <span class="text-[11px] font-black bg-zmint border-[2px] border-ink px-2 py-0.5 rounded-full">3同 10x / 2同 2x</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 bg-ink p-3 rounded-xl border-[3px] border-ink">
+            <div id="reel0" class="bg-paper border-[2px] border-zyellow rounded-lg h-16 flex items-center justify-center text-4xl">7️⃣</div>
+            <div id="reel1" class="bg-paper border-[2px] border-zyellow rounded-lg h-16 flex items-center justify-center text-4xl">🍒</div>
+            <div id="reel2" class="bg-paper border-[2px] border-zyellow rounded-lg h-16 flex items-center justify-center text-4xl">💎</div>
+          </div>
+          <div id="slotStatus" class="text-xs font-bold text-ink/70 bg-paper border-[2px] border-ink rounded-lg px-3 py-2 text-center">
+            拉下搖桿拚 10 倍大獎！
+          </div>
+          <button id="spinBtn" type="button" onclick="playSlotMachine()" class="w-full neo-btn bg-zorange text-white font-black py-3 rounded-xl text-base">
+            🎰 拉下搖桿開轉！
+          </button>
+        </div>
+
+        <!-- Casino Error Message -->
+        <div id="casinoErrorBox" class="hidden bg-red-100 border-[2px] border-ink rounded-xl p-3 text-xs font-black text-red-700 text-center"></div>
+      </div>
+
+      <!-- Modal Footer: Reset Demo Data -->
+      <div class="px-5 py-3 bg-white border-t-[3px] border-ink flex items-center justify-between">
+        <span class="text-[11px] font-bold text-ink/60">資料自動儲存於瀏覽器</span>
+        <button type="button" onclick="resetDemoData()" class="text-xs font-black text-zpink hover:underline">
+          🔄 重置存檔資料
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Purchase History Modal -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-[2px] p-4" onclick="if(event.target===this) closeHistoryModal()">
+    <div class="bg-paper border-[3px] border-ink shadow-neo-lg rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="p-5 bg-purple-200 border-b-[3px] border-ink flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🧾</span>
+          <h2 class="font-black text-xl">我的購買紀錄</h2>
+        </div>
+        <button type="button" onclick="closeHistoryModal()" class="w-9 h-9 bg-white border-[2px] border-ink rounded-lg font-black text-lg hover:bg-zpink hover:text-white transition-colors">
+          ×
+        </button>
+      </div>
+      <div id="historyList" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 11. Checkout Receipt Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-[2px] p-4" onclick="if(event.target===this) closeReceiptModal()">
+    <div class="max-w-sm w-full">
+      <div class="bg-white border-[3px] border-ink border-b-0 p-6 font-mono text-ink shadow-neo-lg">
+        <div class="text-center border-b-2 border-dashed border-ink pb-4 mb-4">
+          <div class="font-sans font-black text-2xl">什麼都賣百貨</div>
+          <div class="text-xs font-bold tracking-widest">NANDEMO DEPT. RECEIPT</div>
+          <div id="receiptOrderNo" class="text-xs mt-2 bg-zyellow inline-block px-2 py-0.5 border border-ink font-bold"></div>
+        </div>
+        <div id="receiptLines" class="space-y-2 text-xs font-sans font-bold mb-4 max-h-48 overflow-y-auto"></div>
+        <div class="border-t-2 border-dashed border-ink pt-3 space-y-1 text-sm font-black">
+          <div class="flex justify-between"><span>實付總額</span><span id="receiptTotal"></span></div>
+          <div class="flex justify-between text-xs text-zblue"><span>剩餘錢包餘額</span><span id="receiptRemaining"></span></div>
+        </div>
+        <div class="text-center text-xs font-sans font-bold text-ink/70 mt-4 pt-3 border-t border-ink/20">
+          感謝您的光臨！<br />您的怪奇好物正在光速打包中 📦
+        </div>
+        <button type="button" onclick="closeReceiptModal()" class="mt-4 w-full neo-btn bg-zmint text-ink font-sans font-black py-2.5 rounded-xl text-sm">
+          繼續逛百貨
+        </button>
+      </div>
+      <div class="receipt-zigzag"></div>
+    </div>
+  </div>
+
+  <!-- 12. Global Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-200 bg-ink text-zyellow border-[2px] border-zyellow px-5 py-2.5 rounded-full font-black text-sm shadow-neo whitespace-nowrap"></div>
+
+  <!-- 13. Achievement Popup (Bottom-Right) -->
+  <div id="achievementPopup" class="fixed bottom-5 right-5 z-[70] pointer-events-none opacity-0 translate-y-6 transition-all duration-300 bg-zyellow text-ink border-[3px] border-ink shadow-neo-lg rounded-2xl p-4 flex items-center gap-3 max-w-xs">
+    <div class="text-3xl">🏆</div>
+    <div>
+      <div class="text-[10px] font-black tracking-widest text-zblue uppercase">ACHIEVEMENT UNLOCKED</div>
+      <div id="achievementTitle" class="font-black text-sm leading-tight">解鎖成就！</div>
+      <div id="achievementDesc" class="text-[11px] font-bold text-ink/75">金額突破 NT$10,000</div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. Categories, 128 Products & Color Filter Helper
+    // =====================================================
+    const CATEGORIES = ['全部', '怪奇雜貨', '黑膠音樂', '插畫貼紙', '咖啡點心', '設計素材', '復古玩具', '戶外生活', '二手古著'];
+
+    const BASE_PRODUCTS = [
+      { id: 1, name: '厭世上班族青蛙擺飾', category: '怪奇雜貨', price: 320, emoji: '🐸', badge: '店長亂推', desc: '放在螢幕旁陪你一起懷疑人生的靈魂夥伴。' },
+      { id: 2, name: '80年代シティポップ二手黑膠', category: '黑膠音樂', price: 890, emoji: '💿', badge: '稀有盤', desc: '東京下北澤挖回來的復古城市流行黑膠，狀況良好。' },
+      { id: 3, name: '防潑水怪奇動物貼紙包 (30入)', category: '插畫貼紙', price: 180, emoji: '🏷️', badge: 'NEW', desc: '貼筆電、安全帽、行李箱都超吸睛的手繪風貼紙。' },
+      { id: 4, name: '深夜清醒配方手沖耳掛咖啡', category: '咖啡點心', price: 290, emoji: '☕', badge: '趕稿必備', desc: '中深焙堅果可可調性，一包 10 入，陪你熬夜做作業。' },
+      { id: 5, name: '賽博龐克 UI 向量素材包', category: '設計素材', price: 450, emoji: '🧩', badge: '數位下載', desc: '內含 200+ 高質感向量框線、徽章與漸層背景。' },
+      { id: 6, name: '昭和風鐵皮發條機器人', category: '復古玩具', price: 580, emoji: '🤖', badge: '懷舊', desc: '轉動發條就會搖搖晃晃前進，滿滿童年的機械浪漫。' },
+      { id: 7, name: '超輕量折疊露營鈦杯', category: '戶外生活', price: 650, emoji: '🏕️', badge: '戶外控', desc: '直火加熱也OK，登山露營或陽台發呆喝茶都適合。' },
+      { id: 8, name: '90s 美式古著撞色尼龍外套', category: '二手古著', price: 1180, emoji: '🧥', badge: '孤品', desc: '寬鬆落肩版型，防風防潑水，只有一件售完即絕版。' },
+      { id: 9, name: '會發光的迷你雲朵小夜燈', category: '怪奇雜貨', price: 420, emoji: '☁️', badge: '療癒', desc: '三段式觸控調光，半夜起來上廁所不會踢到桌腳。' },
+      { id: 10, name: 'Lo-Fi 讀書專用卡帶專輯', category: '黑膠音樂', price: 360, emoji: '📼', badge: '限量', desc: '收錄 12 首雨聲與爵士鋼琴混音，附贈數位下載碼。' },
+      { id: 11, name: '「不想上班」雷射閃卡貼紙', category: '插畫貼紙', price: 90, emoji: '✨', badge: '爆款', desc: '隨角度變換彩虹光芒，貼在悠遊卡上超有態度。' },
+      { id: 12, name: '手工焦糖海鹽脆餅罐', category: '咖啡點心', price: 260, emoji: '🍪', badge: '秒殺', desc: '甜鹹交織的酥脆口感，追劇時不小心就會吃光一罐。' },
+      { id: 13, name: '日系 Zine 排版字體組合', category: '設計素材', price: 520, emoji: '🔤', badge: '創作者推', desc: '專為雜誌感海報與網頁標題設計的風格字型包。' },
+      { id: 14, name: '迷你掌上型復古遊戲機', category: '復古玩具', price: 490, emoji: '🎮', badge: '殺時間', desc: '內建經典方塊與射擊小遊戲，鑰匙圈尺寸隨身帶著走。' },
+      { id: 15, name: '防水夜光指南針鑰匙扣', category: '戶外生活', price: 190, emoji: '🧭', badge: '實用', desc: '健行露營必備小物，即使在城市裡迷路也很有儀式感。' },
+      { id: 16, name: '古著刺繡老帽（水洗質感）', category: '二手古著', price: 480, emoji: '🧢', badge: '百搭', desc: '自然做舊刷色，出門懶得整理頭髮的神隊友。' },
+    ];
+
+    const COLOR_POOL = [
+      { name: '原色（原本的顏色）', hex: '#FFFFFF', textHex: '#111111', isOriginal: true },
+      { name: '電光黃', hex: '#FFE135', textHex: '#111111' },
+      { name: '芭比粉', hex: '#FF5C8D', textHex: '#FFFFFF' },
+      { name: '寶石藍', hex: '#2E5BFF', textHex: '#FFFFFF' },
+      { name: '薄荷綠', hex: '#00E096', textHex: '#111111' },
+      { name: '活力橘', hex: '#FF7A00', textHex: '#FFFFFF' },
+      { name: '極致黑', hex: '#1F2937', textHex: '#FFFFFF' },
+    ];
+
+    const ADJECTIVES = ['限量版', '昭和風', '極簡款', '怪奇', '夜光', '聯名', '手工', '超迷你'];
+    const BADGES = ['NEW', '熱賣', '店長推', '限量', '孤品', '超值', '怪可愛', '必收'];
+
+    const TIER_EMOJIS = {
+      0: ['🐸', '💿', '🏷️', '☕', '🧩', '🤖', '🏕️', '🧥', '☁️', '📼', '✨', '🍪', '🔤', '🎮', '🧭', '🧢'],
+      1: ['🦆', '📻', '🎨', '🍵', '🖥️', '🧸', '🔦', '👟', '🌙', '🎹', '🦋', '🍩', '📐', '🕹️', '🎒', '🧣'],
+      2: ['🦖', '🎧', '📌', '🧋', '💾', '🚂', '⛺', '🕶️', '⭐', '🎷', '🔥', '🍰', '🖌️', '🎲', '🛶', '🧦'],
+      3: ['🐙', '🥁', '🧻', '🥐', '📱', '👾', '🪓', '👜', '🍄', '🎸', '🌈', '🍿', '🖍️', '🧩', '⛰️', '🧤'],
+      4: ['🦊', '🎺', '📒', '🥪', '🖱️', '🛸', '🔥', '👕', '🌵', '🎻', '💎', '🍫', '✂️', '♟️', '🚲', '🩲'],
+      5: ['🐼', '🎤', '📎', '🍜', '⌨️', '🗿', '🧤', '👖', '🪴', '🎵', '⚡', '🧁', '📏', '🎯', '🏄', '🦺'],
+      6: ['🦄', '🎼', '🔖', '🍕', '🖨️', '🪆', '🧴', '👗', '🕯️', '🪕', '🌙', '🍦', '🖋️', '🃏', '🎣', '👒'],
+      7: ['🐲', '🎙️', '📦', '🍣', '📷', '🧩', '🪢', '🥾', '🏺', '🎺', '💫', '🥨', '📝', '🀄', '🧗', '🥋'],
+    };
+
+    const TIER_DESCS = [
+      '放在螢幕旁陪你一起懷疑人生的靈魂夥伴。',
+      '設計師週末在市集挖到的獨一無二老靈魂選物。',
+      '質感與趣味兼具，送給自己或朋友都很適合。',
+      '少量手作限量上架，賣完就要等下次補貨囉。',
+      '日常使用率超高，擺在桌上心情直接加一百分。',
+      '復古與現代撞色混搭，一眼就能看出你的好品味。',
+      '附贈專屬收藏貼紙，拆包裹的時候會有滿滿驚喜。',
+      '本店鎮店級怪奇好物，連店長自己都捨不得賣。',
+    ];
+
+    const PRODUCTS = [];
+    for (let i = 0; i < 128; i++) {
+      const base = BASE_PRODUCTS[i % BASE_PRODUCTS.length];
+      const tier = Math.floor(i / BASE_PRODUCTS.length);
+      const isBase = tier === 0;
+      const adj = ADJECTIVES[(i * 3) % ADJECTIVES.length];
+      const colorCount = 3 + (i % 3);
+      const colors = [COLOR_POOL[0]];
+      for (let c = 1; c < colorCount; c++) {
+        colors.push(COLOR_POOL[1 + ((i + c) % (COLOR_POOL.length - 1))]);
+      }
+
+      const uniqueEmoji = (TIER_EMOJIS[tier] && TIER_EMOJIS[tier][i % 16]) || base.emoji;
+      const uniqueDesc = isBase ? base.desc : `${adj}限定版｜${TIER_DESCS[tier % TIER_DESCS.length]}`;
+
+      PRODUCTS.push({
+        id: i + 1,
+        name: isBase ? base.name : `${adj}${base.name} Vol.${tier + 1}`,
+        category: base.category,
+        price: base.price + tier * 50 + (i % 4) * 10,
+        emoji: uniqueEmoji,
+        badge: isBase ? base.badge : BADGES[i % BADGES.length],
+        desc: uniqueDesc,
+        colors,
+        cardBg: '#FFFFFF',
+      });
+    }
+
+    function hexToFilter(hex) {
+      const map = {
+        '#FFE135': 'sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05)',
+        '#FF5C8D': 'sepia(1) saturate(4) hue-rotate(290deg) brightness(1.02)',
+        '#2E5BFF': 'sepia(1) saturate(5) hue-rotate(190deg) brightness(0.95)',
+        '#00E096': 'sepia(1) saturate(4) hue-rotate(105deg) brightness(1.02)',
+        '#FF7A00': 'sepia(1) saturate(5) hue-rotate(350deg) brightness(1.0)',
+        '#1F2937': 'grayscale(1) brightness(0.45) contrast(1.4)',
+      };
+      return map[hex] || 'none';
+    }
+
+    function closeRealWorldPanel() {
+      const panel = document.getElementById('realWorldPanel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+      for (let i = 0; i < retries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+          if (res.status === 429 && i < retries - 1) {
+            await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+            continue;
+          }
+          throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          if (i === retries - 1) throw err;
+          await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+        }
+      }
+    }
+
+    async function generateRealWorldImage(productName, imgElementId) {
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{
+            parts: [{ text: `Clean studio product photography of "${productName}" on a minimal soft cream background, high quality commercial e-commerce photo, no text overlay` }]
+          }],
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE']
+          }
+        };
+        const res = await fetchWithRetry(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        const base64Data = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+        const imgEl = document.getElementById(imgElementId);
+        if (imgEl && base64Data) {
+          imgEl.innerHTML = `<img src="data:image/png;base64,${base64Data}" alt="${productName}" class="w-full h-full object-cover" />`;
+        } else if (imgEl) {
+          imgEl.innerHTML = `<span class="text-4xl">🌍</span>`;
+        }
+      } catch (e) {
+        const imgEl = document.getElementById(imgElementId);
+        if (imgEl) imgEl.innerHTML = `<span class="text-4xl">🛍️</span>`;
+      }
+    }
+
+    async function searchRealWorld() {
+      const query = (document.getElementById('searchInput')?.value || '').trim();
+      if (!query) {
+        showToast('請先輸入想搜尋的真實世界商品名稱！');
+        return;
+      }
+      const panel = document.getElementById('realWorldPanel');
+      const title = document.getElementById('realWorldTitle');
+      const body = document.getElementById('realWorldBody');
+      const actions = document.getElementById('realWorldActions');
+      const sources = document.getElementById('realWorldSources');
+
+      panel.classList.remove('hidden');
+      title.textContent = `🌐 站內即時搜尋：「${query}」`;
+      body.innerHTML = `<div class="py-6 text-center font-black text-zblue animate-pulse">🔎 正在直接在網頁裡幫你搜尋「${query}」...</div>`;
+      actions.innerHTML = '';
+      sources.textContent = '';
+
+      const safeQuery = query.replace(/['"\\]/g, '');
+      // 免 Key、不跳轉網頁：一次跑出多樣真實商品卡片供挑選
+      try {
+        const items = [];
+
+        // 2a. 先從 Wikipedia 中文模糊搜尋抓最多 6 筆相關項目（含標題、簡介與真實縮圖）
+        try {
+          const wikiSearchUrl = `https://zh.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=6&prop=pageimages|extracts&exintro=1&explaintext=1&exchars=80&piprop=thumbnail&pithumbsize=400&format=json&origin=*`;
+          const wsRes = await fetch(wikiSearchUrl);
+          if (wsRes.ok) {
+            const wsData = await wsRes.json();
+            const pages = wsData?.query?.pages;
+            if (pages) {
+              const sortedPages = Object.values(pages).sort((a, b) => (a.index || 99) - (b.index || 99));
+              for (const p of sortedPages) {
+                items.push({
+                  title: p.title || safeQuery,
+                  desc: p.extract || `真實搜尋項目：${p.title || safeQuery}`,
+                  img: p?.thumbnail?.source || ''
+                });
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('Wiki search failed:', e);
+        }
+
+        // 2b. 從 Wikimedia Commons 補齊真實照片，確保每張卡片都有圖且最多 6 樣
+        const commonsImgs = [];
+        try {
+          const commonsUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=400&format=json&origin=*`;
+          const cRes = await fetch(commonsUrl);
+          if (cRes.ok) {
+            const cData = await cRes.json();
+            const cPages = cData?.query?.pages;
+            if (cPages) {
+              for (const p of Object.values(cPages)) {
+                const info = p?.imageinfo?.[0];
+                const url = info?.thumburl || info?.url;
+                if (info && info.mime && info.mime.startsWith('image/') && !info.mime.includes('svg') && url) {
+                  commonsImgs.push({
+                    url,
+                    title: (p.title || '').replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, '').slice(0, 28)
+                  });
+                }
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('Commons image search failed:', e);
+        }
+
+        // 把沒圖的項目補上真實照片
+        let cIdx = 0;
+        for (const item of items) {
+          if (!item.img && commonsImgs[cIdx]) {
+            item.img = commonsImgs[cIdx].url;
+            cIdx++;
+          }
+        }
+        // 如果不滿 6 樣，用 Commons 圖片補成新選項
+        while (items.length < 6 && cIdx < commonsImgs.length) {
+          items.push({
+            title: commonsImgs[cIdx].title || `${safeQuery} 款式 #${items.length + 1}`,
+            desc: `來自真實圖庫的「${safeQuery}」相關選物`,
+            img: commonsImgs[cIdx].url
+          });
+          cIdx++;
+        }
+
+        // 若完全沒搜到，至少給一筆預設
+        if (items.length === 0) {
+          items.push({
+            title: safeQuery,
+            desc: `委託店主從真實世界代購「${safeQuery}」`,
+            img: ''
+          });
+        }
+
+        // 2c. 智慧台灣參考市價判斷
+        const getEstPrice = (text) => {
+          const lowerQ = (text + ' ' + query).toLowerCase();
+          const pricePatterns = [
+            { match: ['iphone 16 pro max', '16 pro max'], price: 44900 },
+            { match: ['iphone 16 pro', '16 pro'], price: 36900 },
+            { match: ['iphone 16', 'iphone 15'], price: 29900 },
+            { match: ['iphone'], price: 25900 },
+            { match: ['ps5 pro'], price: 24280 },
+            { match: ['ps5', 'playstation 5'], price: 17580 },
+            { match: ['switch 2'], price: 14380 },
+            { match: ['switch oled'], price: 10480 },
+            { match: ['switch'], price: 8980 },
+            { match: ['macbook pro'], price: 54900 },
+            { match: ['macbook air', 'macbook'], price: 35900 },
+            { match: ['ipad pro'], price: 34900 },
+            { match: ['ipad air'], price: 19900 },
+            { match: ['ipad'], price: 11900 },
+            { match: ['airpods pro'], price: 7490 },
+            { match: ['airpods'], price: 4290 },
+            { match: ['5090'], price: 71990 },
+            { match: ['5080'], price: 35990 },
+            { match: ['5070 ti'], price: 26990 },
+            { match: ['5070'], price: 19990 },
+            { match: ['rtx 50'], price: 35990 },
+            { match: ['4090'], price: 56990 },
+            { match: ['4080'], price: 32990 },
+            { match: ['4070'], price: 19990 },
+            { match: ['4060'], price: 10990 },
+            { match: ['steam deck'], price: 18880 },
+            { match: ['xbox'], price: 15380 },
+            { match: ['dyson'], price: 18900 },
+            { match: ['寶可夢', 'pokemon'], price: 1350 },
+          ];
+          for (const item of pricePatterns) {
+            if (item.match.some(k => lowerQ.includes(k))) return item.price;
+          }
+          const ntMatch = text.match(/(?:NT\$|新台幣|台幣)\s*([\d,]+)/i);
+          if (ntMatch) return Math.max(1, parseInt(ntMatch[1].replace(/,/g, ''), 10));
+          const usdMatch = text.match(/(?:US\$|\$|美元)\s*([\d,]+(?:\.\d+)?)/i);
+          if (usdMatch) return Math.round(parseFloat(usdMatch[1].replace(/,/g, '')) * 32);
+          return Math.max(290, (text.length * 15 + 350));
+        };
+
+        const cardsHtml = items.slice(0, 6).map((item, idx) => {
+          const basePrice = getEstPrice(item.title + ' ' + item.desc);
+          const estPrice = Math.max(100, basePrice + (idx % 3 === 1 ? -150 : idx % 3 === 2 ? 200 : 0));
+          const safeTitle = item.title.replace(/['"\\]/g, '');
+          const imgHtml = item.img
+            ? `<img src="${item.img}" alt="${safeTitle}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" loading="lazy" />`
+            : `<div class="w-full h-full flex items-center justify-center text-4xl bg-zyellow/40">📦</div>`;
+
+          return `
+            <div class="bg-paper border-[3px] border-ink shadow-neo-sm rounded-xl overflow-hidden flex flex-col group">
+              <div class="aspect-[4/3] bg-white border-b-[3px] border-ink overflow-hidden relative">
+                ${imgHtml}
+                <span class="absolute top-2 left-2 bg-zmint text-ink border-[2px] border-ink px-2 py-0.5 rounded-full text-[10px] font-black">
+                  真實選物 #${idx + 1}
+                </span>
+              </div>
+              <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <h4 class="font-black text-sm text-ink line-clamp-1">${safeTitle}</h4>
+                  <p class="text-[11px] font-bold text-ink/65 line-clamp-2 mt-1">${item.desc}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t-2 border-dashed border-ink/20 gap-2">
+                  <span class="font-mono font-black text-sm text-zblue">NT$${estPrice.toLocaleString()}</span>
+                  <button
+                    type="button"
+                    onclick="addCustomRealWorldItem('${safeTitle}', ${estPrice})"
+                    class="neo-btn bg-zyellow hover:bg-zmint text-ink font-black text-[11px] px-2.5 py-1.5 rounded-lg shrink-0"
+                  >
+                    + 加入袋子
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cardsHtml}</div>`;
+        sources.innerHTML = `✅ 共為你找出 ${Math.min(6, items.length)} 樣真實商品可挑選！安全聲明：本搜尋完全免 API Key，可安心直接上傳 GitHub Pages。`;
+      } catch (err) {
+        body.innerHTML = `
+          <div class="bg-paper border-[3px] border-ink rounded-xl p-4 space-y-2">
+            <div class="font-black text-sm">找不到「${safeQuery}」的公開簡介，但你仍可直接委託代購！</div>
+            <div class="flex gap-2">
+              <input id="customBuyName" type="hidden" value="${safeQuery}" />
+              <input id="customBuyPrice" type="number" min="1" value="990" class="w-32 bg-white border-[2px] border-ink rounded-lg px-3 py-2 font-mono font-bold text-xs" />
+              <button type="button" onclick="submitCustomRealWorldItem()" class="neo-btn bg-zyellow text-ink font-black text-xs px-4 py-2 rounded-lg">+ 加入購物袋</button>
+            </div>
+          </div>
+        `;
+        sources.textContent = '';
+      }
+    }
+
+    function setLocalGeminiKey() {
+      const current = localStorage.getItem('nandemo_local_gemini_key') || '';
+      const input = window.prompt('請輸入你的 Gemini API Key（只會儲存在你這台電腦的瀏覽器，不會上傳到 GitHub！留空可清除）：', current);
+      if (input === null) return;
+      const trimmed = input.trim();
+      if (trimmed) {
+        localStorage.setItem('nandemo_local_gemini_key', trimmed);
+        showToast('✅ 已將 API Key 安全儲存在你的本機電腦！');
+      } else {
+        localStorage.removeItem('nandemo_local_gemini_key');
+        showToast('🗑️ 已清除本機 API Key');
+      }
+    }
+
+    function submitCustomRealWorldItem() {
+      const name = (document.getElementById('customBuyName')?.value || '').trim();
+      const price = Number(document.getElementById('customBuyPrice')?.value) || 0;
+      if (!name || price <= 0) {
+        showToast('請輸入正確的商品名稱與價格！');
+        return;
+      }
+      addCustomRealWorldItem(name, price);
+    }
+
+    // =====================================================
+    // 2. Global State, Constants & Persistence
+    // =====================================================
+    const STORAGE_KEY = 'nandemo_dept_state_v2';
+    const INITIAL_WALLET = 1500;
+    const FREE_SHIPPING_THRESHOLD = 1000;
+    const SHIPPING_FEE = 60;
+    const SLOT_SYMBOLS = ['7️⃣', '🍒', '💎', '🍋', '⭐', '🐸'];
+
+    let state = {
+      walletBalance: INITIAL_WALLET,
+      totalWorkClicks: 0,
+      baseClickValue: 1,
+      upgrades: { btn1: 0, btn2: 0, btn3: 0 },
+      prestigeCount: 0,
+      achievements: [],
+      cart: [],
+      history: []
+    };
+
+    const ACHIEVEMENT_LIST = [
+      { amount: 10000, title: 'ALL IN 會贏喔', desc: '錢包餘額突破 NT$10,000！' },
+      { amount: 50000, title: '幹你真贏了?', desc: '錢包餘額突破 NT$50,000！' },
+      { amount: 100000, title: '不是哥們', desc: '錢包餘額突破 NT$100,000！' },
+      { amount: 9999999, title: '你好馬斯克', desc: '錢包餘額突破 NT$9,999,999！' },
+    ];
+
+    const UPGRADE_CONFIG = {
+      btn1: { baseCost: 50, bonus: 5, name: '黃金手指' },
+      btn2: { baseCost: 300, bonus: 25, name: '雇用工讀生' },
+      btn3: { baseCost: 2500, bonus: 200, name: '量子印鈔機' },
+    };
+
+    let achievementTimer = null;
+    let currentCategory = '全部';
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 32;
+    let modalState = { product: null, selectedColorIndex: 0, qty: 1 };
+    let selectedBet = 50;
+    let workCombo = 0;
+    let comboTimer = null;
+    let isSpinning = false;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.walletBalance = typeof parsed.walletBalance === 'number' ? parsed.walletBalance : INITIAL_WALLET;
+          state.totalWorkClicks = typeof parsed.totalWorkClicks === 'number' ? parsed.totalWorkClicks : 0;
+          state.baseClickValue = typeof parsed.baseClickValue === 'number' ? parsed.baseClickValue : 1;
+          state.upgrades = parsed.upgrades || { btn1: 0, btn2: 0, btn3: 0 };
+          state.prestigeCount = typeof parsed.prestigeCount === 'number' ? parsed.prestigeCount : 0;
+          state.achievements = Array.isArray(parsed.achievements) ? parsed.achievements : [];
+          state.cart = Array.isArray(parsed.cart) ? parsed.cart : [];
+          state.history = Array.isArray(parsed.history) ? parsed.history : [];
+        }
+      } catch (err) {
+        console.warn('localStorage load failed:', err);
+      }
+    }
+
+    function addCustomRealWorldItem(name, price) {
+      const customProduct = {
+        id: Date.now(),
+        name: `[代購] ${name}`,
+        price: Number(price) || 990,
+        emoji: '🌍'
+      };
+      const colorObj = { name: '真實世界原色', hex: '#FFFFFF', textHex: '#111111' };
+      addToCart(customProduct, colorObj, 1);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('localStorage save failed:', err);
+      }
+    }
+
+    // =====================================================
+    // 3. Initialization
+    // =====================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderCategories();
+      renderProducts();
+      updateWalletUI(false);
+      updateBagUI();
+    });
+
+    // =====================================================
+    // 4. Categories, Search & Product Grid
+    // =====================================================
+    function renderCategories() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === currentCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-2 rounded-full border-[3px] border-ink font-black text-xs sm:text-sm transition-all ${
+              active
+                ? 'bg-ink text-zyellow shadow-none translate-y-[2px]'
+                : 'bg-white text-ink shadow-neo-sm hover:bg-zyellow'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      currentPage = 1;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      currentCategory = '全部';
+      currentPage = 1;
+      document.getElementById('searchInput').value = '';
+      renderCategories();
+      renderProducts();
+    }
+
+    function goToPage(page) {
+      const totalPages = Math.max(1, Math.ceil(PRODUCTS.length / ITEMS_PER_PAGE));
+      currentPage = Math.min(Math.max(1, page), totalPages);
+      renderProducts();
+      const startNum = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+      const endNum = Math.min(currentPage * ITEMS_PER_PAGE, PRODUCTS.length);
+      showToast(`📄 已切換至第 ${currentPage} 頁（#${startNum}～#${endNum}）`);
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === '全部' || p.category === currentCategory;
+        const matchQuery = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = 1;
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      document.getElementById('resultCount').textContent =
+        filtered.length > 0
+          ? `顯示第 ${currentPage} / ${totalPages} 頁（共 ${filtered.length} 件選物）`
+          : '顯示 0 件選物';
+
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const paginationBar = document.getElementById('paginationBar');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (paginationBar) paginationBar.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = pageItems.map((p, idx) => {
+        const defaultColor = p.colors[0];
+        const tilt = idx % 2 === 0 ? '-rotate-2' : 'rotate-2';
+        const dotsHtml = p.colors.map(c =>
+          `<span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-ink" style="background-color:${c.hex}" title="${c.name}"></span>`
+        ).join('');
+
+        return `
+          <article class="zine-card bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer group" onclick="openProductModal(${p.id})">
+            <div class="relative aspect-[4/3] border-b-[3px] border-ink flex items-center justify-center transition-colors" style="background-color: ${p.cardBg || defaultColor.hex}; color: ${defaultColor.textHex}">
+              <span class="absolute top-2.5 left-2.5 font-mono text-[10px] font-bold px-2 py-0.5 rounded border-[2px] border-ink bg-white text-ink">
+                #${String(p.id).padStart(2, '0')}
+              </span>
+              <span class="absolute top-2.5 right-2.5 bg-zyellow text-ink border-[2px] border-ink shadow-neo-sm px-2.5 py-0.5 rounded-full text-[11px] font-black ${tilt}">
+                ${p.badge}
+              </span>
+              <span class="text-7xl drop-shadow-[3px_3px_0px_rgba(17,17,17,0.22)] group-hover:scale-110 transition-transform duration-200 select-none">
+                ${p.emoji}
+              </span>
+              <span class="absolute bottom-2 left-2.5 text-[10px] font-black px-2 py-0.5 rounded bg-ink text-white">
+                ${p.category}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-black text-base leading-snug line-clamp-2 group-hover:text-zblue transition-colors">
+                  ${p.name}
+                </h3>
+                <p class="text-xs font-bold text-ink/60 mt-1.5 line-clamp-2">
+                  ${p.desc}
+                </p>
+                <div class="flex items-center gap-1.5 mt-2.5">
+                  ${dotsHtml}
+                  <span class="text-[10px] font-bold text-ink/50 ml-1">${p.colors.length} 色可選</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t-2 border-dashed border-ink/20">
+                <span class="font-mono font-black text-lg text-ink">NT$${p.price.toLocaleString()}</span>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); quickAddToCart(${p.id})"
+                  class="neo-btn bg-zyellow hover:bg-zmint text-ink font-black text-xs px-3 py-1.5 rounded-lg"
+                >
+                  + 加入袋子
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (paginationBar) {
+        if (totalPages <= 1) {
+          paginationBar.innerHTML = '';
+        } else {
+          let btns = `
+            <button
+              type="button"
+              onclick="goToPage(${Math.max(1, currentPage - 1)})"
+              ${currentPage === 1 ? 'disabled' : ''}
+              class="px-4 py-2 rounded-xl border-[3px] border-ink font-black text-xs sm:text-sm transition-all ${
+                currentPage === 1
+                  ? 'bg-paper text-ink/40 cursor-not-allowed'
+                  : 'bg-white text-ink shadow-neo-sm hover:bg-zyellow'
+              }"
+            >
+              ← 上一頁
+            </button>
+          `;
+          for (let i = 1; i <= totalPages; i++) {
+            const active = i === currentPage;
+            btns += `
+              <button
+                type="button"
+                onclick="goToPage(${i})"
+                class="w-10 h-10 rounded-xl border-[3px] border-ink font-mono font-black text-sm transition-all ${
+                  active
+                    ? 'bg-ink text-zyellow shadow-none translate-y-[2px]'
+                    : 'bg-white text-ink shadow-neo-sm hover:bg-zyellow'
+                }"
+              >
+                ${i}
+              </button>
+            `;
+          }
+          btns += `
+            <button
+              type="button"
+              onclick="goToPage(${Math.min(totalPages, currentPage + 1)})"
+              ${currentPage === totalPages ? 'disabled' : ''}
+              class="px-4 py-2 rounded-xl border-[3px] border-ink font-black text-xs sm:text-sm transition-all ${
+                currentPage === totalPages
+                  ? 'bg-paper text-ink/40 cursor-not-allowed'
+                  : 'bg-white text-ink shadow-neo-sm hover:bg-zyellow'
+              }"
+            >
+              下一頁 →
+            </button>
+          `;
+          paginationBar.innerHTML = btns;
+        }
+      }
+    }
+
+    // =====================================================
+    // 5. Gacha Random Pick
+    // =====================================================
+    function openRandomGacha() {
+      const pick = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+      showToast(`🎲 命定抽選：「${pick.name}」！`);
+      openProductModal(pick.id);
+    }
+
+    // =====================================================
+    // 6. Product Detail Modal with REAL Color Switcher
+    // =====================================================
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      modalState.product = p;
+      modalState.selectedColorIndex = 0;
+      modalState.qty = 1;
+
+      renderProductModalContent();
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderProductModalContent() {
+      const p = modalState.product;
+      const color = p.colors[modalState.selectedColorIndex];
+      const container = document.getElementById('productModalContent');
+
+      const swatchesHtml = p.colors.map((c, i) => {
+        const isSelected = i === modalState.selectedColorIndex;
+        return `
+          <button
+            type="button"
+            onclick="switchModalColor(${i})"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-xl border-[2px] border-ink text-xs font-black transition-all ${
+              isSelected ? 'bg-ink text-zyellow shadow-none translate-y-[1px]' : 'bg-white text-ink shadow-neo-sm hover:bg-zyellow/30'
+            }"
+          >
+            <span class="w-4 h-4 rounded-full border-2 border-ink shrink-0" style="background-color: ${c.hex}"></span>
+            <span>${c.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <button
+          type="button"
+          onclick="closeProductModal()"
+          class="absolute top-3 right-3 z-20 w-9 h-9 bg-white border-[3px] border-ink shadow-neo-sm rounded-lg font-black text-lg hover:bg-zpink hover:text-white transition-colors"
+        >
+          ×
+        </button>
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <!-- Left Live Color Preview Card (Item ITSELF changes color) -->
+          <div
+            id="modalPreviewCard"
+            class="p-8 border-b-[3px] md:border-b-0 md:border-r-[3px] border-ink flex flex-col items-center justify-center bg-paper relative overflow-hidden"
+            style="background-image: radial-gradient(#11111118 1.5px, transparent 1.5px); background-size: 16px 16px;"
+          >
+            <span class="self-start mb-4 bg-white text-ink border-[2px] border-ink px-3 py-1 rounded-full text-xs font-black -rotate-3 shadow-neo-sm z-10">
+              ${p.badge}
+            </span>
+            <div
+              id="modalPreviewEmoji"
+              class="text-8xl sm:text-9xl my-4 select-none transition-all duration-300"
+              style="filter: ${color.isOriginal ? 'none' : hexToFilter(color.hex)} drop-shadow(5px 6px 0px rgba(17,17,17,0.22));"
+            >
+              ${p.emoji}
+            </div>
+            <div class="bg-white text-ink border-[2px] border-ink px-3 py-1 rounded-lg font-bold text-xs flex items-center gap-2 shadow-neo-sm z-10">
+              <span id="modalPreviewDot" class="w-3.5 h-3.5 rounded-full border-2 border-ink" style="background-color: ${color.hex}"></span>
+              <span id="modalPreviewColorName">${color.isOriginal ? color.name : color.name + '（物品變色中）'}</span>
+            </div>
+          </div>
+
+          <!-- Right Details & Controls -->
+          <div class="p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="text-xs font-black text-zblue">${p.category} · #${String(p.id).padStart(2, '0')}</div>
+              <h2 class="font-black text-2xl leading-tight">${p.name}</h2>
+              <div class="font-mono font-black text-2xl bg-zyellow inline-block px-3 py-1 border-[2px] border-ink rounded-lg">
+                NT$${p.price.toLocaleString()}
+              </div>
+              <p class="text-sm font-bold text-ink/80 leading-relaxed pt-1">${p.desc}</p>
+
+              <!-- Real Working Color Swatches -->
+              <div class="pt-2">
+                <div class="text-xs font-black mb-2">
+                  選擇顏色：<span id="modalSelectedColorLabel" class="text-zblue">${color.name}</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${swatchesHtml}
+                </div>
+              </div>
+
+              <!-- Quantity -->
+              <div class="pt-2 flex items-center gap-3">
+                <span class="text-xs font-black">數量：</span>
+                <div class="inline-flex items-center border-[2px] border-ink rounded-lg overflow-hidden bg-white">
+                  <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 font-black hover:bg-zyellow">−</button>
+                  <span id="modalQtyDisplay" class="w-9 text-center font-mono font-black text-sm">${modalState.qty}</span>
+                  <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 font-black hover:bg-zyellow">+</button>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="addFromModal()"
+              class="w-full neo-btn bg-zorange text-white font-black text-base py-3.5 rounded-xl mt-2"
+            >
+              加入購物袋 🛍️
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchModalColor(colorIndex) {
+      modalState.selectedColorIndex = colorIndex;
+      renderProductModalContent();
+    }
+
+    function changeModalQty(delta) {
+      modalState.qty = Math.max(1, modalState.qty + delta);
+      const display = document.getElementById('modalQtyDisplay');
+      if (display) display.textContent = modalState.qty;
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function addFromModal() {
+      const p = modalState.product;
+      if (!p) return;
+      const color = p.colors[modalState.selectedColorIndex];
+      addToCart(p, color, modalState.qty);
+      closeProductModal();
+    }
+
+    // =====================================================
+    // 7. Shopping Bag Logic & UI
+    // =====================================================
+    function quickAddToCart(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      addToCart(p, p.colors[0], 1);
+    }
+
+    function addToCart(product, colorObj, qty) {
+      const existing = state.cart.find(
+        item => item.id === product.id && item.colorName === colorObj.name
+      );
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          emoji: product.emoji,
+          colorName: colorObj.name,
+          colorHex: colorObj.hex,
+          textHex: colorObj.textHex,
+          qty
+        });
+      }
+      saveState();
+      updateBagUI();
+      showToast(`已加入「${product.name}（${colorObj.name}）」`);
+    }
+
+    function updateBagItemQty(idx, delta) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState();
+      updateBagUI();
+    }
+
+    function removeBagItem(idx) {
+      state.cart.splice(idx, 1);
+      saveState();
+      updateBagUI();
+    }
+
+    function toggleBag(open) {
+      const drawer = document.getElementById('bagDrawer');
+      const backdrop = document.getElementById('bagBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function updateWalletUI(animate) {
+      const formatted = `NT$${state.walletBalance.toLocaleString()}`;
+      document.getElementById('walletBalanceText').textContent = formatted;
+      document.getElementById('bagWalletBalance').textContent = formatted;
+      document.getElementById('earnModalBalance').textContent = formatted;
+      document.getElementById('workTotalClicks').textContent = state.totalWorkClicks.toLocaleString();
+
+      // 更新打工倍率與升級價格顯示
+      const mult = 1 + state.prestigeCount;
+      const gain = state.baseClickValue * mult;
+      const perClickBadge = document.getElementById('workPerClickBadge');
+      if (perClickBadge) perClickBadge.textContent = `+NT$${gain.toLocaleString()} / 次`;
+      const prestigeMultText = document.getElementById('prestigeMultText');
+      if (prestigeMultText) prestigeMultText.textContent = `${mult}x`;
+      const prestigeCountText = document.getElementById('prestigeCountText');
+      if (prestigeCountText) prestigeCountText.textContent = state.prestigeCount;
+
+      ['btn1', 'btn2', 'btn3'].forEach(key => {
+        const el = document.getElementById(`upgCost_${key}`);
+        if (el) {
+          const cost = Math.floor(UPGRADE_CONFIG[key].baseCost * Math.pow(1.45, state.upgrades[key] || 0));
+          el.textContent = `NT$${cost.toLocaleString()} (Lv.${state.upgrades[key] || 0})`;
+        }
+      });
+
+      checkAchievements();
+
+      if (animate) {
+        const badge = document.getElementById('walletBadgeBtn');
+        badge.classList.remove('animate-wallet-pop');
+        void badge.offsetWidth;
+        badge.classList.add('animate-wallet-pop');
+      }
+    }
+
+    function checkAchievements() {
+      for (const ach of ACHIEVEMENT_LIST) {
+        if (state.walletBalance >= ach.amount && !state.achievements.includes(ach.amount)) {
+          state.achievements.push(ach.amount);
+          saveState();
+          showAchievement(ach.title, ach.desc);
+          break;
+        }
+      }
+    }
+
+    function showAchievement(title, desc) {
+      const popup = document.getElementById('achievementPopup');
+      if (!popup) return;
+      document.getElementById('achievementTitle').textContent = `成就解鎖：${title}`;
+      document.getElementById('achievementDesc').textContent = desc;
+      popup.classList.remove('opacity-0', 'translate-y-6');
+      popup.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(achievementTimer);
+      achievementTimer = setTimeout(() => {
+        popup.classList.remove('opacity-100', 'translate-y-0');
+        popup.classList.add('opacity-0', 'translate-y-6');
+      }, 3800);
+    }
+
+    function buyWorkUpgrade(key) {
+      const cfg = UPGRADE_CONFIG[key];
+      if (!cfg) return;
+      const level = state.upgrades[key] || 0;
+      const cost = Math.floor(cfg.baseCost * Math.pow(1.45, level));
+      if (state.walletBalance < cost) {
+        showToast(`⚠️ 餘額不足！購買「${cfg.name}」需要 NT$${cost.toLocaleString()}`);
+        return;
+      }
+      state.walletBalance -= cost;
+      state.upgrades[key] = level + 1;
+      state.baseClickValue += cfg.bonus;
+      saveState();
+      updateWalletUI(true);
+      updateBagUI();
+      showToast(`⚡ 已升級「${cfg.name}」Lv.${level + 1}！每次點擊 +NT$${cfg.bonus}`);
+    }
+
+    function doPrestige() {
+      if (state.walletBalance < 100000) {
+        showToast('⚠️ 餘額需達到 NT$100,000 才能進行重生！');
+        return;
+      }
+      state.prestigeCount += 1;
+      state.walletBalance = 0;
+      state.baseClickValue = 1;
+      state.upgrades = { btn1: 0, btn2: 0, btn3: 0 };
+      saveState();
+      updateWalletUI(true);
+      updateBagUI();
+      updateSelectedBetLabel();
+      showToast(`♻️ 重生成功！目前永久收益倍率：${1 + state.prestigeCount}x！`);
+    }
+
+    function updateBagUI() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById('bagCountBadge').textContent = totalQty;
+
+      // Free Shipping Bar
+      const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      const diff = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+      document.getElementById('shippingBar').style.width = `${pct}%`;
+      document.getElementById('shippingText').innerHTML =
+        diff === 0 && subtotal > 0
+          ? `<span class="text-emerald-700">🎉 已解鎖免運費！</span><span class="font-mono">100%</span>`
+          : `<span>距離免運還差 NT$${diff.toLocaleString()}</span><span class="font-mono">${pct}%</span>`;
+
+      const shippingFee = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const grandTotal = subtotal + shippingFee;
+
+      document.getElementById('bagSubtotal').textContent = `NT$${subtotal.toLocaleString()}`;
+      document.getElementById('bagShippingFee').textContent = shippingFee === 0 ? (subtotal === 0 ? 'NT$0' : '免運') : `NT$${shippingFee}`;
+      document.getElementById('bagGrandTotal').textContent = `NT$${grandTotal.toLocaleString()}`;
+      document.getElementById('bagWalletBalance').textContent = `NT$${state.walletBalance.toLocaleString()}`;
+
+      // Insufficient Funds Protection
+      const warningEl = document.getElementById('insufficientWarning');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if (state.cart.length > 0 && grandTotal > state.walletBalance) {
+        const shortage = grandTotal - state.walletBalance;
+        warningEl.classList.remove('hidden');
+        warningEl.innerHTML = `⚠️ 餘額不足！還差 <span class="font-mono">NT$${shortage.toLocaleString()}</span>，快去工作賺本金！`;
+        checkoutBtn.className = 'w-full neo-btn bg-zpink text-white font-black text-sm sm:text-base py-3.5 rounded-xl flex items-center justify-center gap-2';
+        checkoutBtn.innerHTML = '餘額不足，點我去工作 →';
+      } else {
+        warningEl.classList.add('hidden');
+        checkoutBtn.className = 'w-full neo-btn bg-zblue text-white font-black text-base py-3.5 rounded-xl flex items-center justify-center gap-2';
+        checkoutBtn.innerHTML = '確認結帳 (扣款) <span>🧾</span>';
+      }
+
+      // Render Bag Items
+      const list = document.getElementById('bagItemsList');
+      if (state.cart.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 opacity-70">
+            <div class="text-6xl mb-3">🛒</div>
+            <p class="font-black text-lg">購物袋空空如也</p>
+            <p class="text-xs font-bold mt-1">快去挑選幾樣怪東西吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.cart.map((item, idx) => `
+        <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-3 flex gap-3 items-center">
+          <div class="w-16 h-16 rounded-lg border-[2px] border-ink flex items-center justify-center text-3xl shrink-0" style="background-color: ${item.colorHex}; color: ${item.textHex}">
+            ${item.emoji}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-sm leading-tight truncate">${item.name}</div>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="w-3 h-3 rounded-full border border-ink shrink-0" style="background-color: ${item.colorHex}"></span>
+              <span class="text-[11px] font-bold text-ink/70 truncate">${item.colorName}</span>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-mono font-black text-sm">NT$${(item.price * item.qty).toLocaleString()}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="updateBagItemQty(${idx}, -1)" class="w-6 h-6 bg-paper border-[2px] border-ink rounded font-black text-xs hover:bg-zyellow">−</button>
+                <span class="font-mono font-black text-xs w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="updateBagItemQty(${idx}, 1)" class="w-6 h-6 bg-paper border-[2px] border-ink rounded font-black text-xs hover:bg-zyellow">+</button>
+                <button type="button" onclick="removeBagItem(${idx})" class="ml-1 text-xs font-black text-zpink hover:underline">刪</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleCheckout() {
+      if (state.cart.length === 0) {
+        showToast('購物袋是空的喔，先挑一件吧！');
+        return;
+      }
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const total = subtotal + shippingFee;
+
+      if (total > state.walletBalance) {
+        toggleBag(false);
+        openEarnModal('work');
+        showToast('💸 餘額不足！先去打工或賭場賺錢吧');
+        return;
+      }
+
+      state.walletBalance -= total;
+      const orderNo = 'ORDER #' + Math.floor(100000 + Math.random() * 900000);
+      const timestamp = new Date().toLocaleString('zh-TW', { hour12: false });
+      const itemsSnapshot = state.cart.map(i => ({ ...i }));
+
+      state.history.unshift({ orderNo, timestamp, items: itemsSnapshot, shippingFee, total });
+      state.cart = [];
+      saveState();
+      updateWalletUI(true);
+      updateBagUI();
+      toggleBag(false);
+
+      document.getElementById('receiptOrderNo').textContent = orderNo;
+      document.getElementById('receiptLines').innerHTML =
+        itemsSnapshot.map(item => `
+          <div class="flex justify-between items-center gap-2">
+            <span class="truncate flex items-center gap-1.5">
+              <span class="inline-block w-2.5 h-2.5 rounded-full border border-ink shrink-0" style="background-color:${item.colorHex}"></span>
+              ${item.name} (${item.colorName}) ×${item.qty}
+            </span>
+            <span class="font-mono shrink-0">NT$${(item.price * item.qty).toLocaleString()}</span>
+          </div>
+        `).join('') +
+        `<div class="flex justify-between text-ink/60 pt-1">
+          <span>運費</span>
+          <span class="font-mono">${shippingFee === 0 ? '免運' : 'NT$' + shippingFee}</span>
+        </div>`;
+
+      document.getElementById('receiptTotal').textContent = `NT$${total.toLocaleString()}`;
+      document.getElementById('receiptRemaining').textContent = `NT$${state.walletBalance.toLocaleString()}`;
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      showToast(`✅ 結帳成功！已扣款 NT$${total.toLocaleString()}`);
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =====================================================
+    // 8. Work (+NT$1/click) & Underground Casino Modal
+    // =====================================================
+    function openEarnModal(initialTab) {
+      updateWalletUI(false);
+      switchEarnTab(initialTab || 'work');
+      clearCasinoError();
+      const modal = document.getElementById('earnModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEarnModal() {
+      const modal = document.getElementById('earnModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function switchEarnTab(tab) {
+      const workBtn = document.getElementById('tabWorkBtn');
+      const casinoBtn = document.getElementById('tabCasinoBtn');
+      const workPanel = document.getElementById('tabWorkPanel');
+      const casinoPanel = document.getElementById('tabCasinoPanel');
+
+      if (tab === 'work') {
+        workBtn.className = 'py-3 font-black text-sm border-r-[3px] border-ink bg-zmint text-ink transition-colors';
+        casinoBtn.className = 'py-3 font-black text-sm bg-white text-ink/60 hover:bg-paper transition-colors';
+        workPanel.classList.remove('hidden');
+        casinoPanel.classList.add('hidden');
+      } else {
+        workBtn.className = 'py-3 font-black text-sm border-r-[3px] border-ink bg-white text-ink/60 hover:bg-paper transition-colors';
+        casinoBtn.className = 'py-3 font-black text-sm bg-zpink text-white transition-colors';
+        workPanel.classList.add('hidden');
+        casinoPanel.classList.remove('hidden');
+        updateSelectedBetLabel();
+      }
+      clearCasinoError();
+    }
+
+    // Tab 1: 血汗打工 (+NT$1)
+    function doBloodSweatClick() {
+      doWorkClick();
+    }
+
+    // Secret Promo Code Redemption
+    const PROMO_CODES = {
+      'VIP777': { reward: 7777, msg: '🎊 VIP777 貴賓禮金！' },
+      'VIP888': { reward: 8888, msg: '🎊 VIP888 發發發大紅包！' },
+      'MYGO': { reward: 10000, msg: '🎸 一輩子都要玩 MyGO!!!!! +NT$10,000！' },
+      'HIEVERYONEIELONMUSK': { reward: 999999, msg: '🚀 馬斯克親自贊助！直接變首富 +NT$999,999！' },
+    };
+
+    function redeemPromoCode() {
+      const input = document.getElementById('promoCodeInput');
+      const raw = (input?.value || '').trim();
+      if (!raw) {
+        showToast('請先輸入兌換碼！');
+        return;
+      }
+      const normalized = raw.toUpperCase().replace(/\s+/g, '');
+      const promo = PROMO_CODES[normalized];
+      if (!promo) {
+        showToast('❌ 無效的兌換碼，再去網頁到處找找線索吧！');
+        return;
+      }
+      state.walletBalance += promo.reward;
+      saveState();
+      updateWalletUI(true);
+      updateBagUI();
+      updateSelectedBetLabel();
+      input.value = '';
+      showToast(`${promo.msg} (+NT$${promo.reward.toLocaleString()})`);
+    }
+
+    function doWorkClick() {
+      const mult = 1 + state.prestigeCount;
+      const gain = state.baseClickValue * mult;
+      state.walletBalance += gain;
+      state.totalWorkClicks += 1;
+      workCombo += 1;
+
+      document.getElementById('workCombo').textContent = `${workCombo}x`;
+      clearTimeout(comboTimer);
+      comboTimer = setTimeout(() => {
+        workCombo = 0;
+        const comboEl = document.getElementById('workCombo');
+        if (comboEl) comboEl.textContent = '0x';
+      }, 1500);
+
+      saveState();
+      updateWalletUI(false);
+      updateBagUI();
+
+      // Floating +N animation
+      const container = document.getElementById('workFloatContainer');
+      const pop = document.createElement('span');
+      const offsetX = Math.floor(Math.random() * 80) - 40;
+      pop.textContent = `+${gain.toLocaleString()}`;
+      pop.className = 'animate-float-up font-mono font-black text-2xl text-emerald-700 bg-zyellow border-[2px] border-ink px-2.5 py-0.5 rounded-full absolute top-4 shadow-neo-sm';
+      pop.style.left = `calc(50% + ${offsetX}px)`;
+      container.appendChild(pop);
+      setTimeout(() => pop.remove(), 650);
+    }
+
+    // Tab 2: 地下賭場
+    function selectBet(betValue) {
+      selectedBet = betValue;
+      document.querySelectorAll('#betChipRow .bet-chip').forEach(btn => {
+        const val = btn.getAttribute('data-bet');
+        if (String(val) === String(betValue)) {
+          btn.className = 'bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-ink text-zyellow';
+        } else if (val === 'ALL') {
+          btn.className = 'bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-zpink text-white';
+        } else {
+          btn.className = 'bet-chip py-2 rounded-lg border-[2px] border-ink font-mono font-black text-xs bg-white hover:bg-zyellow';
+        }
+      });
+      updateSelectedBetLabel();
+      clearCasinoError();
+    }
+
+    function getCurrentBetAmount() {
+      if (selectedBet === 'ALL') return state.walletBalance;
+      return Number(selectedBet);
+    }
+
+    function updateSelectedBetLabel() {
+      const amt = getCurrentBetAmount();
+      document.getElementById('selectedBetLabel').textContent = `NT$${amt.toLocaleString()}`;
+    }
+
+    function showCasinoError(msg) {
+      const box = document.getElementById('casinoErrorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function clearCasinoError() {
+      const box = document.getElementById('casinoErrorBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    // Game A: 硬幣正反面 (2x)
+    function playCoinFlip(choice) {
+      clearCasinoError();
+      const bet = getCurrentBetAmount();
+      if (bet <= 0 || state.walletBalance < bet) {
+        showCasinoError('⚠️ 餘額不足！請先去「血汗打工」賺點本金再來賭！');
+        return;
+      }
+
+      const result = Math.random() < 0.5 ? '正面' : '反面';
+      const statusEl = document.getElementById('coinStatus');
+
+      if (result === choice) {
+        state.walletBalance += bet; // win = +bet (net 2x payout)
+        statusEl.textContent = `開出「${result}」！恭喜猜中，淨賺 +NT$${bet.toLocaleString()}！`;
+        statusEl.className = 'text-xs font-black text-emerald-800 bg-zmint/40 border-[2px] border-ink rounded-lg px-3 py-2 text-center';
+        showToast(`🎉 贏了！+NT$${bet.toLocaleString()}`);
+      } else {
+        state.walletBalance = Math.max(0, state.walletBalance - bet);
+        statusEl.textContent = `開出「${result}」... 槓龜了，損失 -NT$${bet.toLocaleString()}`;
+        statusEl.className = 'text-xs font-black text-red-700 bg-red-100 border-[2px] border-ink rounded-lg px-3 py-2 text-center';
+        showToast(`💸 輸了 -NT$${bet.toLocaleString()}`);
+      }
+
+      saveState();
+      updateWalletUI(true);
+      updateBagUI();
+      updateSelectedBetLabel();
+    }
+
+    // Game B: 拉霸機 Lucky 777 (3 match = 10x, 2 match = 2x)
+    function playSlotMachine() {
+      if (isSpinning) return;
+      clearCasinoError();
+
+      const bet = getCurrentBetAmount();
+      if (bet <= 0 || state.walletBalance < bet) {
+        showCasinoError('⚠️ 餘額不足！請先去「血汗打工」賺點本金再來轉！');
+        return;
+      }
+
+      // Deduct bet upfront
+      state.walletBalance = Math.max(0, state.walletBalance - bet);
+      saveState();
+      updateWalletUI(false);
+      updateBagUI();
+
+      isSpinning = true;
+      const spinBtn = document.getElementById('spinBtn');
+      spinBtn.disabled = true;
+      spinBtn.textContent = '轉動中...';
+
+      const reels = [
+        document.getElementById('reel0'),
+        document.getElementById('reel1'),
+        document.getElementById('reel2')
+      ];
+      reels.forEach(r => r.classList.add('animate-reel'));
+
+      const spinInterval = setInterval(() => {
+        reels.forEach(r => {
+          r.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+        });
+      }, 80);
+
+      setTimeout(() => {
+        clearInterval(spinInterval);
+        reels.forEach(r => r.classList.remove('animate-reel'));
+
+        const results = [
+          SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)],
+          SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)],
+          SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]
+        ];
+        reels.forEach((r, i) => r.textContent = results[i]);
+
+        const statusEl = document.getElementById('slotStatus');
+        const uniqueCount = new Set(results).size;
+
+        if (uniqueCount === 1) {
+          const payout = bet * 10;
+          state.walletBalance += payout;
+          statusEl.textContent = `🎊 三個一樣大獎 (10x)！獲得 +NT$${payout.toLocaleString()}！`;
+          statusEl.className = 'text-xs font-black text-emerald-900 bg-zyellow border-[2px] border-ink rounded-lg px-3 py-2 text-center';
+          showToast(`🎊 大獎 10x！+NT$${payout.toLocaleString()}`);
+        } else if (uniqueCount === 2) {
+          const payout = bet * 2;
+          state.walletBalance += payout;
+          statusEl.textContent = `✨ 兩個一樣小獎 (2x)！獲得 +NT$${payout.toLocaleString()}！`;
+          statusEl.className = 'text-xs font-black text-emerald-800 bg-zmint/40 border-[2px] border-ink rounded-lg px-3 py-2 text-center';
+          showToast(`✨ 中獎 2x！+NT$${payout.toLocaleString()}`);
+        } else {
+          statusEl.textContent = `可惜三個不一樣... 沒收下注金 -NT$${bet.toLocaleString()}`;
+          statusEl.className = 'text-xs font-black text-red-700 bg-red-100 border-[2px] border-ink rounded-lg px-3 py-2 text-center';
+          showToast(`拉霸槓龜 -NT$${bet.toLocaleString()}`);
+        }
+
+        saveState();
+        updateWalletUI(true);
+        updateBagUI();
+        updateSelectedBetLabel();
+
+        isSpinning = false;
+        spinBtn.disabled = false;
+        spinBtn.textContent = '🎰 拉下搖桿開轉！';
+      }, 900);
+    }
+
+    function resetDemoData() {
+      state.walletBalance = INITIAL_WALLET;
+      state.totalWorkClicks = 0;
+      state.baseClickValue = 1;
+      state.upgrades = { btn1: 0, btn2: 0, btn3: 0 };
+      state.prestigeCount = 0;
+      state.achievements = [];
+      state.cart = [];
+      state.history = [];
+      workCombo = 0;
+      saveState();
+      updateWalletUI(true);
+      updateBagUI();
+      updateSelectedBetLabel();
+      showToast('🔄 已重置存檔：餘額 NT$1,500、升級與成就已清空');
+    }
+
+    // =====================================================
+    // 9. Purchase History Modal
+    // =====================================================
+    function openHistoryModal() {
+      const list = document.getElementById('historyList');
+      if (state.history.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12 opacity-70">
+            <div class="text-5xl mb-3">📭</div>
+            <p class="font-black text-lg">目前還沒有購買紀錄</p>
+            <p class="text-xs font-bold mt-1">買第一件怪奇好物來印收據吧！</p>
+          </div>
+        `;
+      } else {
+        list.innerHTML = state.history.map(order => `
+          <div class="bg-white border-[3px] border-ink shadow-neo-sm rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-ink/30 pb-2">
+              <span class="font-mono font-black text-xs bg-zyellow px-2 py-0.5 border border-ink rounded">${order.orderNo}</span>
+              <span class="font-mono text-[11px] text-ink/60">${order.timestamp}</span>
+            </div>
+            <div class="space-y-1.5 text-xs font-bold">
+              ${order.items.map(item => `
+                <div class="flex justify-between items-center gap-2">
+                  <span class="truncate flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full border border-ink shrink-0" style="background-color:${item.colorHex}"></span>
+                    ${item.emoji} ${item.name}（${item.colorName}）×${item.qty}
+                  </span>
+                  <span class="font-mono shrink-0">NT$${(item.price * item.qty).toLocaleString()}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t-2 border-dashed border-ink/30 text-sm font-black">
+              <span>實付總額</span>
+              <span class="font-mono text-zblue">NT$${order.total.toLocaleString()}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const modal = document.getElementById('historyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById('historyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // =====================================================
+    // 10. Toast Helper
+    // =====================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
